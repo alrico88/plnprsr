@@ -36,8 +36,8 @@ export interface FlightPlanInput {
 
 export interface XMLInput {
   'SimBase.Document': {
-    '-Type': 'AceXML';
-    '-version': '1,0';
+    '@_Type': 'AceXML';
+    '@_version': '1,0';
     Descr: 'AceXML Document';
     'FlightPlan.FlightPlan': FlightPlanInput;
   };

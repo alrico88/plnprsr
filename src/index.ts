@@ -9,11 +9,9 @@ const xmlParser = new XMLParser({
 });
 
 /**
- * Parse a PLN XML string into JSON
+ * Parses a .pln flight plan
  *
- * @export
- * @param {string} planXml The XML string of the .pln file
- * @return {FlightPlan} The parsed Flight Plan
+ * @param planXml - The XML contents of the .pln file
  */
 export function parsePln(planXml: string): FlightPlan {
   const parsedXML: XMLInput = xmlParser.parse(planXml);

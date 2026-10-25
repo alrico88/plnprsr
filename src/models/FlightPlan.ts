@@ -7,87 +7,41 @@ import { FlightPlanInput } from './Input';
 import RouteItem from './RouteItem';
 import Procedure from './Procedure';
 
+/** A parsed flight plan. */
 export default class FlightPlan {
-  /**
-   * The title given to the Flight Plan
-   *
-   * @type {string}
-   * @memberof FlightPlan
-   */
+  /** The title given to the Flight Plan */
   public title: string;
 
-  /**
-   * Whether the plan is VFR, IFR...
-   *
-   * @type {string}
-   * @memberof FlightPlan
-   */
+  /** Whether the plan is VFR, IFR... */
   public planType: string;
 
-  /**
-   * The route type, LowAlt, HighAlt...
-   *
-   * @type {string}
-   * @memberof FlightPlan
-   */
+  /** The route type, LowAlt, HighAlt... */
   public routeType: string;
 
-  /**
-   * The cruising altitude in feet
-   *
-   * @type {number}
-   * @memberof FlightPlan
-   */
+  /** The cruising altitude in feet */
   public cruisingAltitude: number;
 
-  /**
-   * The departure airport's details
-   *
-   * @type {Departure}
-   * @memberof FlightPlan
-   */
+  /** The departure airport's details */
   public departure: Departure;
 
-  /**
-   * The destination airport's details
-   *
-   * @type {Destination}
-   * @memberof FlightPlan
-   */
+  /** The destination airport's details */
   public destination: Destination;
 
-  /**
-   * The route from departure to destination
-   *
-   * @type {RouteItem[]}
-   * @memberof FlightPlan
-   */
+  /** The route from departure to destination */
   public route: RouteItem[];
 
-  /**
-   * The total route's distance in nautical miles
-   *
-   * @type {number}
-   * @memberof FlightPlan
-   */
+  /** The total route's distance in nautical miles */
   public totalDistance: number;
 
-  /**
-   * A departure SID, if any
-   *
-   * @type {Procedure}
-   * @memberof FlightPlan
-   */
+  /** A departure SID, if any */
   public sid?: Procedure;
 
-  /**
-   * An arrival STAR, if any
-   *
-   * @type {Procedure}
-   * @memberof FlightPlan
-   */
+  /** An arrival STAR, if any */
   public star?: Procedure;
 
+  /**
+   * @param input - The parsed `FlightPlan.FlightPlan` node of the .pln file
+   */
   constructor(input: FlightPlanInput) {
     this.title = input.Title;
     this.planType = input.FPType;

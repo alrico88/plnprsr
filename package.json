@@ -34,7 +34,6 @@
     "build": "vp pack",
     "dev": "vp pack --watch",
     "test": "vp test",
-    "docs": "typedoc src/index.ts --readme README.md --gitRevision master",
     "prepublishOnly": "vp pack",
     "prepare": "vp config"
   },
@@ -52,8 +51,6 @@
     "@vitest/coverage-v8": "5.0.5",
     "node-read-file-helper": "^1.0.2",
     "publint": "^0.3.25",
-    "typedoc": "^0.22.3",
-    "typedoc-plugin-markdown": "^3.11.0",
     "vite-plus": "catalog:"
   },
   "engines": {

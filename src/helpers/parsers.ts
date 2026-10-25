@@ -16,11 +16,9 @@ function parseSexagesimal(input: string): number {
 }
 
 /**
- * Parses FS WorldCoordinates to lat, lon, altitude
+ * Parses FS world coordinates into decimal latitude, longitude and altitude
  *
- * @export
- * @param {string} worldCoords
- * @return {WaypointCoords}  {WaypointCoords}
+ * @param worldCoords - Coordinates like `N40° 29' 37.31",W3° 33' 58.25",+002001.00`
  */
 export function parseCoordinates(worldCoords: string): WaypointCoords {
   const [latitude, longitude, altitude] = worldCoords.split(',');
@@ -33,23 +31,19 @@ export function parseCoordinates(worldCoords: string): WaypointCoords {
 }
 
 /**
- * Converts between meters and nautical miles
+ * Converts meters to nautical miles
  *
- * @export
- * @param {number} meters
- * @return {number}
+ * @param meters - The distance in meters
  */
 export function convertMetersToNM(meters: number): number {
   return processNumber(meters / 1852);
 }
 
 /**
- * Gets the runway string according to number and designator
+ * Builds the runway name from its number and designator, such as `36R`
  *
- * @export
- * @param {string} rwyNumber
- * @param {string} [rwyDesignator]
- * @return {string}
+ * @param rwyNumber - The runway number, such as `36`
+ * @param rwyDesignator - The designator, such as `RIGHT`, `LEFT` or `CENTER`
  */
 export function getRunway(rwyNumber: string, rwyDesignator?: string): string {
   let str = '';

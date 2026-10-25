@@ -4,95 +4,45 @@ import { processNumber } from 'number-helper-functions';
 import { convertMetersToNM, getRunway, parseCoordinates } from '../helpers/parsers';
 import { RouteItemInput } from './Input';
 
+/** A waypoint of the route. */
 export default class RouteItem {
-  /**
-   * Waypoint's ID
-   *
-   * @type {string}
-   * @memberof RouteItem
-   */
+  /** Waypoint's ID */
   public id: string;
 
-  /**
-   * Waypoint's coordinates [lon, lat]
-   *
-   * @type {[number, number]}
-   * @memberof RouteItem
-   */
+  /** Waypoint's coordinates [lon, lat] */
   public coords: [number, number];
 
-  /**
-   * The type of the waypoint, VOR, NDB, USER...
-   *
-   * @type {string}
-   * @memberof RouteItem
-   */
+  /** The type of the waypoint, VOR, NDB, USER... */
   public type: string;
 
-  /**
-   * If the waypoint is part of an airway, its identification
-   *
-   * @type {string}
-   * @memberof RouteItem
-   */
+  /** If the waypoint is part of an airway, its identification */
   public airway?: string;
 
-  /**
-   * The ICAO name of the waypoint
-   *
-   * @type {string}
-   * @memberof RouteItem
-   */
+  /** The ICAO name of the waypoint */
   public ident?: string;
 
-  /**
-   * The altitude for this leg
-   *
-   * @type {number}
-   * @memberof RouteItem
-   */
+  /** The altitude for this leg, in feet */
   public altitude: number;
 
-  /**
-   * The distance from the previous waypoint
-   *
-   * @type {number}
-   * @memberof RouteItem
-   */
+  /** The distance from the previous waypoint in nautical miles, 0 for the first one */
   public distance: number;
 
-  /**
-   * Bearing from the previous waypoint
-   *
-   * @type {number}
-   * @memberof RouteItem
-   */
+  /** The bearing from the previous waypoint in degrees, 0 for the first one */
   public bearing: number;
 
-  /**
-   * The SID the waypoint belongs to, if any
-   *
-   * @type {string}
-   * @memberof RouteItem
-   */
+  /** The SID the waypoint belongs to, if any */
   public sid?: string;
 
-  /**
-   * The STAR the waypoint belongs to, if any
-   *
-   * @type {string}
-   * @memberof RouteItem
-   */
+  /** The STAR the waypoint belongs to, if any */
   public star?: string;
 
-  /**
-   * The runway the SID or STAR belongs to, if any
-   *
-   * @type {string}
-   * @memberof RouteItem
-   */
+  /** The runway the SID or STAR belongs to, such as `36R`, if any */
   public runway?: string;
 
+  /**
+   * @param input - The parsed `ATCWaypoint` node
+   * @param prevWaypoint - The previous `ATCWaypoint` node, used for distance and bearing
+   */
   constructor(input: RouteItemInput, prevWaypoint?: RouteItemInput) {
     this.id = input['@_id'];
     this.type = input.ATCWaypointType;

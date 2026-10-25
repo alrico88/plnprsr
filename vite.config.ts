@@ -14,7 +14,6 @@ export default defineConfig({
   },
   fmt: {
     singleQuote: true,
-    ignorePatterns: ['docs/**'],
   },
   lint: {
     jsPlugins: [

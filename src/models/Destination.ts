@@ -1,39 +1,23 @@
 import { parseCoordinates } from '../helpers/parsers';
 import { FlightPlanInput } from './Input';
 
+/** The destination airport of a flight plan. */
 export default class Destination {
-  /**
-   * The destination airport's ICAO
-   *
-   * @type {string}
-   * @memberof Destination
-   */
+  /** The ICAO ID of the destination airport */
   public id: string;
 
-  /**
-   * The destination airport's name
-   *
-   * @type {string}
-   * @memberof Destination
-   */
+  /** The name of the destination airport */
   public name: string;
 
-  /**
-   * The coordinates [lon, lat] of the destination airport
-   *
-   * @type {[number, number]}
-   * @memberof Destination
-   */
+  /** The coordinates [lon, lat] of the destination airport */
   public coords: [number, number];
 
-  /**
-   * The destination airport's altitude
-   *
-   * @type {number}
-   * @memberof Destination
-   */
+  /** The destination airport's altitude, in feet */
   public altitude: number;
 
+  /**
+   * @param input - The parsed `FlightPlan.FlightPlan` node of the .pln file
+   */
   constructor(input: FlightPlanInput) {
     this.id = input.DestinationID;
     this.name = input.DestinationName;
