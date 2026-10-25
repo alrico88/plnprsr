@@ -19,6 +19,13 @@ export function parsePln(planXml: string): FlightPlan {
   return new FlightPlan(parsedXML['SimBase.Document']['FlightPlan.FlightPlan']);
 }
 
+export { buildPln, worldPosition } from './build';
+export type {
+  BuildDepartureInput,
+  BuildDestinationInput,
+  BuildPlanInput,
+  BuildRouteItemInput,
+} from './build';
 export { default as RouteItem } from './models/RouteItem';
 export { default as Departure } from './models/Departure';
 export { default as Destination } from './models/Destination';

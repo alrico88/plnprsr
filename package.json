@@ -1,10 +1,12 @@
 {
   "name": "plnprsr",
   "version": "2.0.0",
-  "description": "Parse Flight Simulator .pln XML files into JSON",
+  "description": "Read and write Microsoft Flight Simulator .pln flight plan files",
   "keywords": [
+    "builder",
     "flight plan",
     "flight simulator",
+    "msfs",
     "parser",
     "pln"
   ],
