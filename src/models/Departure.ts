@@ -46,6 +46,7 @@ export default class Departure {
     this.id = input.DepartureID;
     this.name = input.DepartureName;
     const { latitude, longitude, altitude } = parseCoordinates(input.DepartureLLA);
+
     this.coords = [longitude, latitude];
     this.position = input.DeparturePosition;
     this.altitude = altitude;

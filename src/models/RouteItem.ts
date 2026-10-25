@@ -97,6 +97,7 @@ export default class RouteItem {
     this.id = input['@_id'];
     this.type = input.ATCWaypointType;
     const { longitude, latitude, altitude } = parseCoordinates(input.WorldPosition);
+
     this.coords = [longitude, latitude];
     this.airway = input.ATCAirway;
     this.ident = input.ICAO?.ICAOIdent;
@@ -106,10 +107,9 @@ export default class RouteItem {
       this.distance = 0;
       this.bearing = 0;
     } else {
-      const {
-        longitude: prevLon,
-        latitude: prevLat,
-      } = parseCoordinates(prevWaypoint.WorldPosition);
+      const { longitude: prevLon, latitude: prevLat } = parseCoordinates(
+        prevWaypoint.WorldPosition,
+      );
 
       const currPoint = {
         latitude,
@@ -121,10 +121,7 @@ export default class RouteItem {
         lon: prevLon,
       };
 
-      const distance = getDistance(
-        currPoint,
-        prevPoint,
-      );
+      const distance = getDistance(currPoint, prevPoint);
 
       this.distance = convertMetersToNM(distance);
       this.bearing = processNumber(getGreatCircleBearing(prevPoint, currPoint), 0);

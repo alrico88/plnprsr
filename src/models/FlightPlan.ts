@@ -95,26 +95,22 @@ export default class FlightPlan {
     this.cruisingAltitude = Number(input.CruisingAlt);
     this.departure = new Departure(input);
     this.destination = new Destination(input);
+
     this.route = input.ATCWaypoint.map(
       (d, index) => new RouteItem(d, input.ATCWaypoint[index - 1]),
     );
+
     this.totalDistance = processNumber(calcSum(this.route, 'distance'), 2);
 
     const withSid = this.route.find((d) => !is.nullOrUndefined(d.sid));
     const withStar = this.route.find((d) => !is.nullOrUndefined(d.star));
 
     if (!is.undefined(withSid)) {
-      this.sid = new Procedure(
-        withSid.sid as string,
-        withSid.runway as string,
-      );
+      this.sid = new Procedure(withSid.sid as string, withSid.runway as string);
     }
 
     if (!is.undefined(withStar)) {
-      this.star = new Procedure(
-        withStar.star as string,
-        withStar.runway as string,
-      );
+      this.star = new Procedure(withStar.star as string, withStar.runway as string);
     }
   }
 }

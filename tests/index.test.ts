@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vite-plus/test';
 import { readFileAsTextSync } from 'node-read-file-helper';
 import path from 'path';
 import { parsePln } from '../src';
@@ -40,5 +41,5 @@ describe('Test parsing FS 2020 IFR flight plans', () => {
     const routeItems = parsedPlan.route.map((d) => d.bearing);
 
     expect(routeItems.findIndex((d) => d < 0 || d > 360)).toBe(-1);
-  })
+  });
 });
