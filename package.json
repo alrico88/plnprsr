@@ -1,6 +1,6 @@
 {
   "name": "plnprsr",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Read and write Microsoft Flight Simulator .pln flight plan files",
   "keywords": [
     "builder",
