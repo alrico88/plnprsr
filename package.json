@@ -1,6 +1,6 @@
 {
   "name": "plnprsr",
-  "version": "1.1.2",
+  "version": "2.0.0",
   "description": "Parse Flight Simulator .pln XML files into JSON",
   "keywords": [
     "flight plan",
