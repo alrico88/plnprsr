@@ -1,6 +1,12 @@
-import { parse } from 'fast-xml-parser';
+import { XMLParser } from 'fast-xml-parser';
 import FlightPlan from './models/FlightPlan';
 import { XMLInput } from './models/Input';
+
+const xmlParser = new XMLParser({
+  ignoreAttributes: false,
+  parseTagValue: false,
+  isArray: (tagName) => tagName === 'ATCWaypoint',
+});
 
 /**
  * Parse a PLN XML string into JSON
@@ -10,10 +16,7 @@ import { XMLInput } from './models/Input';
  * @return {FlightPlan} The parsed Flight Plan
  */
 export function parsePln(planXml: string): FlightPlan {
-  const parsedXML: XMLInput = parse(planXml, {
-    parseAttributeValue: true,
-    ignoreAttributes: false,
-  });
+  const parsedXML: XMLInput = xmlParser.parse(planXml);
 
   return new FlightPlan(parsedXML['SimBase.Document']['FlightPlan.FlightPlan']);
 }

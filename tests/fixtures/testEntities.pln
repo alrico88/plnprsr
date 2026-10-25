@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SimBase.Document Type="AceXML" version="1,0">
+    <Descr>AceXML Document</Descr>
+    <FlightPlan.FlightPlan>
+        <Title>LEMD - LEGT</Title>
+        <FPType>VFR</FPType>
+        <CruisingAlt>4000.000</CruisingAlt>
+        <DepartureID>LEMD</DepartureID>
+        <DepartureLLA>N40° 29&apos; 37.31&quot;,W3° 33&apos; 58.25&quot;,+002001.00</DepartureLLA>
+        <DestinationID>LEGT</DestinationID>
+        <DestinationLLA>N40° 17&apos; 37.68&quot;,W3° 43&apos; 30.80&quot;,+000000.00</DestinationLLA>
+        <Descr>LEMD - LEGT</Descr>
+        <DepartureName>Aeropuerto Adolfo Suárez Madrid-Barajas</DepartureName>
+        <DestinationName>Base Aérea de Getafe</DestinationName>
+        <AppVersion>
+            <AppVersionMajor>11</AppVersionMajor>
+            <AppVersionBuild>282174</AppVersionBuild>
+        </AppVersion>
+        <ATCWaypoint id="LEMD">
+            <ATCWaypointType>Airport</ATCWaypointType>
+            <WorldPosition>N40° 29&apos; 37.31&quot;,W3° 33&apos; 58.25&quot;,+002001.00</WorldPosition>
+            <ICAO>
+                <ICAOIdent>LEMD</ICAOIdent>
+            </ICAO>
+        </ATCWaypoint>
+        <ATCWaypoint id="PISTAPRINC">
+            <ATCWaypointType>User</ATCWaypointType>
+            <WorldPosition>N40° 28&apos; 6.08&quot;,W3° 45&apos; 28.25&quot;,+004000.00</WorldPosition>
+        </ATCWaypoint>
+        <ATCWaypoint id="WP1">
+            <ATCWaypointType>User</ATCWaypointType>
+            <WorldPosition>N40° 25&apos; 27.03&quot;,W3° 41&apos; 30.53&quot;,+004000.00</WorldPosition>
+        </ATCWaypoint>
+        <ATCWaypoint id="WP2">
+            <ATCWaypointType>User</ATCWaypointType>
+            <WorldPosition>N40° 22&apos; 2.48&quot;,W3° 42&apos; 53.07&quot;,+004000.00</WorldPosition>
+        </ATCWaypoint>
+        <ATCWaypoint id="WP3">
+            <ATCWaypointType>User</ATCWaypointType>
+            <WorldPosition>N40° 20&apos; 0.65&quot;,W3° 42&apos; 54.61&quot;,+004000.00</WorldPosition>
+        </ATCWaypoint>
+        <ATCWaypoint id="LEGT">
+            <ATCWaypointType>Airport</ATCWaypointType>
+            <WorldPosition>N40° 17&apos; 37.68&quot;,W3° 43&apos; 30.80&quot;,+000000.00</WorldPosition>
+            <ICAO>
+                <ICAOIdent>LEGT</ICAOIdent>
+            </ICAO>
+        </ATCWaypoint>
+    </FlightPlan.FlightPlan>
+</SimBase.Document>
