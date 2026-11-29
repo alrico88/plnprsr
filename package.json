@@ -36,27 +36,34 @@
     "build": "vp pack",
     "dev": "vp pack --watch",
     "test": "vp test",
-    "prepublishOnly": "vp pack",
+    "coverage": "vp test run --coverage",
+    "check": "vp check",
+    "prepublishOnly": "vp run build",
     "prepare": "vp config"
   },
   "dependencies": {
-    "@sindresorhus/is": "^4.2.0",
-    "fast-xml-parser": "^5.11.2",
-    "geolib": "^3.3.3",
-    "math-helper-functions": "^2.1.0",
-    "number-helper-functions": "^4.0.0"
+    "@sindresorhus/is": "^8.1.0",
+    "fast-xml-parser": "^5.12.1",
+    "geolib": "^4.0.2",
+    "math-helper-functions": "^4.0.0",
+    "number-helper-functions": "^4.1.1"
   },
   "devDependencies": {
     "@arethetypeswrong/core": "^0.18.5",
-    "@stylistic/eslint-plugin": "^5.10.0",
-    "@types/node": "^26.6.5",
-    "@vitest/coverage-v8": "5.0.5",
+    "@stylistic/eslint-plugin": "^6.0.1",
+    "@types/node": "^26.6.11",
+    "@vitest/coverage-v8": "5.1.1",
     "node-read-file-helper": "^1.0.2",
     "publint": "^0.3.25",
-    "vite-plus": "catalog:"
+    "vite-plus": "1.8.0",
+    "vitest": "5.1.1"
+  },
+  "overrides": {
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
+    "vitest": "5.1.1"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
-  "packageManager": "pnpm@12.15.0"
+  "packageManager": "bun@1.4.5"
 }
