@@ -12,6 +12,14 @@ export default defineConfig({
     publint: true,
     attw: true,
   },
+  test: {
+    include: ['tests/**/*.test.ts'],
+    coverage: {
+      provider: 'v8',
+      include: ['src/**'],
+      reporter: ['text', 'lcov'],
+    },
+  },
   fmt: {
     singleQuote: true,
   },
